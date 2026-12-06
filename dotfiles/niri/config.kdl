@@ -87,11 +87,21 @@ binds {
   Print { screenshot; }
 
   // volumen
-  XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise"; }
-  XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
-  XF86AudioMute allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
+  XF86AudioRaiseVolume allow-when-locked=true cooldown-ms=100 {
+    spawn-sh "wpctl set-volume --limit 1 @DEFAULT_AUDIO_SINK@ 5%+ && gapplication action org.nyanix.Shell mostrarVolumen"
+  }
+  XF86AudioLowerVolume allow-when-locked=true cooldown-ms=100 {
+    spawn-sh "wpctl set-volume --limit 1 @DEFAULT_AUDIO_SINK@ 5%- && gapplication action org.nyanix.Shell mostrarVolumen"
+  }
+  XF86AudioMute allow-when-locked=true repeat=false {
+    spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && gapplication action org.nyanix.Shell mostrarVolumen"
+  }
 
   // brillo
-  XF86MonBrightnessUp allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise"; }
-  XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower"; }
+  XF86MonBrightnessUp allow-when-locked=true cooldown-ms=100 {
+    spawn-sh "brightnessctl -q -c backlight set +5% && gapplication action org.nyanix.Shell mostrarBrillo"
+  }
+  XF86MonBrightnessDown allow-when-locked=true cooldown-ms=100 {
+    spawn-sh "maximo=$(brightnessctl -c backlight max) && brightnessctl -q -c backlight --min-value=$(( (maximo + 19) / 20 )) set 5%- && gapplication action org.nyanix.Shell mostrarBrillo"
+  }
 }

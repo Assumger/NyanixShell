@@ -22,6 +22,7 @@
     xwayland-satellite
     brightnessctl
     wireplumber
+    glib.bin
     pavucontrol
     libnotify
     vscodium
@@ -46,11 +47,6 @@
 
   xdg.configFile."mako/config".source = ./dotfiles/mako/config;
     
-  # indicador de volumen y brillo
-  services.swayosd.enable = true;
-
-  xdg.configFile."swayosd/config.toml".source = ./dotfiles/swayosd/config.toml;
-  xdg.configFile."swayosd/style.css".source = ./dotfiles/swayosd/style.css;
 
   services.polkit-gnome.enable = true;
 
