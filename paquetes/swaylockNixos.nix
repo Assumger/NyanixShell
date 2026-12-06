@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> {} }:
 
 # revisa si el dibujo si cambia la versión de swaylock
-assert pkgs.swaylock.version == "1.8.5" ||
+assert builtins.elem pkgs.swaylock.version [ "1.8.5" "1.8.6" ] ||
   throw "El logo de nyanix necesita reisarse para esta versión de swaylock";
 
 pkgs.swaylock.overrideAttrs (old: {
