@@ -15,6 +15,7 @@
   # aplicaciones personales
   home.packages = with pkgs; [
     brave-origin
+    firefox
     nautilus
     filen-desktop
     swaybg
