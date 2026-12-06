@@ -24,7 +24,7 @@
     pavucontrol
     libnotify
     vscodium
-    (import ./. { inherit pkgs; })
+    (import ./shell { inherit pkgs; })
   ];
 
   # bloqueo de pantalla
