@@ -40,6 +40,11 @@
   # lanzador y servicios del escritorio
   programs.fuzzel.enable = true;
 
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "kitty.desktop" ];
+  };
+
   xdg.configFile."fuzzel/fuzzel.ini".source = ./dotfiles/fuzzel/fuzzel.ini;
 
   # notificaciones por mako
