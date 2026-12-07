@@ -46,7 +46,7 @@ binds {
   // aplicaciones
   Mod+T { spawn "kitty"; }
   Mod+E { spawn "nautilus"; }
-  Mod+D { spawn "fuzzel"; }
+  Mod+D repeat=false { spawn "gapplication" "action" "org.nyanix.Shell" "abrirLanzador"; }
   Mod+B { spawn "brave-origin"; }
 
   // ventanas y espacios de trabajo

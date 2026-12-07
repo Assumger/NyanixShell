@@ -37,15 +37,12 @@
 
   xdg.configFile."swaylock/config".source = ./dotfiles/swaylock/config;
 
-  # lanzador y servicios del escritorio
-  programs.fuzzel.enable = true;
-
+  # lanzador de nyanix y servicios del escritorio
   xdg.terminal-exec = {
     enable = true;
     settings.default = [ "kitty.desktop" ];
   };
 
-  xdg.configFile."fuzzel/fuzzel.ini".source = ./dotfiles/fuzzel/fuzzel.ini;
 
   # notificaciones por mako
   services.mako.enable = false;
