@@ -44,28 +44,11 @@
   };
 
 
-  # notificaciones por mako
-  services.mako.enable = false;
-
-  xdg.configFile."mako/config".source = ./dotfiles/mako/config;
-    
-
   services.polkit-gnome.enable = true;
 
   # niri
   xdg.configFile."niri/config.kdl".source = ./dotfiles/niri/config.kdl;
 
-  # waybar
-  programs.waybar = {
-    enable = true;
-    systemd.enable = false;
-    systemd.targets = [ "graphical-session.target" ];
-  };
-
-  # archivos de waybar
-  xdg.configFile."waybar/config".source = ./dotfiles/waybar/config.jsonc;
-
-  xdg.configFile."waybar/style.css".source = ./dotfiles/waybar/style.css;
 
   # kitty
   programs.kitty = {
